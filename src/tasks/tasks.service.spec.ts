@@ -8,7 +8,7 @@ describe('TasksService', () => {
   let service: TasksService;
 
   const prismaMock = {
-    task: { findUnique: jest.fn<any>(), delete: jest.fn() }
+    task: { findUnique: jest.fn<any>(), delete: jest.fn<any>() }
   };
 
   beforeEach(async () => {
@@ -26,6 +26,14 @@ describe('TasksService', () => {
     prismaMock.task.findUnique.mockResolvedValue(null); 
      
     await expect(service.findOne('x')).rejects.toThrow(NotFoundException); 
+  });
+
+  it('menghapus task yang ada', async () => {
+    prismaMock.task.findUnique.mockResolvedValue({ id: "1" });
+    prismaMock.task.delete.mockResolvedValue({ id: "1" });
+
+    await service.remove('1');
+    expect(prismaMock.task.delete).toHaveBeenCalledWith({ where: { id: "1" } });
   });
 
   // TODO tes AAA (Bagian B): tambahkan di sini dua tes dengan pola Arrange, Act, Assert
